@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Camada de infraestrutura: persistência (EF Core + SQLite) e integração com o serviço de CEP. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\Havan.Clientes.Application\Havan.Clientes.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Traz IHttpClientFactory, Options, Configuration, Logging e Hosting, já presentes no runtime do ASP.NET Core. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>
