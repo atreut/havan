@@ -55,6 +55,8 @@ Acesse **http://localhost:5173** no navegador.
 | Web API | http://localhost:5080 | `backend/src/Havan.Clientes.Api/Properties/launchSettings.json` |
 | Front-end (Vite) | http://localhost:5173 | `frontend/vite.config.ts` (`strictPort: true`) |
 
+<img width="949" height="600" alt="image" src="https://github.com/user-attachments/assets/380afe69-d3f9-4b99-930e-598e936dfbb2" />
+
 Se mudar a porta do front-end, ajuste `Cors:OrigensPermitidas` em `backend/src/Havan.Clientes.Api/appsettings.json`.
 Se mudar a porta da API, crie `frontend/.env.local` com `VITE_API_URL=http://localhost:<porta>` (modelo em `frontend/.env.example`).
 
