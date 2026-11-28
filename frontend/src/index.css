@@ -13,7 +13,14 @@
   --cor-somente-leitura: #f1f3f7;
   --raio: 8px;
 
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: var(--cor-texto);
@@ -43,6 +50,33 @@ h2 {
 }
 
 /* ---------- Topo ---------- */
+.topo__conteudo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.topo__logo {
+  height: 56px;
+  width: auto;
+  background: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .topo__conteudo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .topo__logo {
+    height: 44px;
+  }
+}
+
 .topo {
   background: var(--cor-primaria);
   color: #fff;
@@ -102,10 +136,18 @@ legend {
   gap: 4px 16px;
 }
 
-.col-2 { grid-column: span 2; }
-.col-4 { grid-column: span 4; }
-.col-5 { grid-column: span 5; }
-.col-8 { grid-column: span 8; }
+.col-2 {
+  grid-column: span 2;
+}
+.col-4 {
+  grid-column: span 4;
+}
+.col-5 {
+  grid-column: span 5;
+}
+.col-8 {
+  grid-column: span 8;
+}
 
 .campo {
   display: flex;
@@ -335,7 +377,7 @@ tbody tr:hover {
   }
 
   td::before {
-    content: attr(data-rotulo) ': ';
+    content: attr(data-rotulo) ": ";
     font-weight: 600;
     color: var(--cor-texto-suave);
   }
