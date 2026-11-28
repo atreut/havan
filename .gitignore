@@ -1,0 +1,33 @@
+# ---------- .NET ----------
+bin/
+obj/
+*.user
+*.suo
+*.rsuser
+.vs/
+TestResults/
+*.trx
+coverage*/
+
+# ---------- Node / React ----------
+node_modules/
+dist/
+*.local
+npm-debug.log*
+yarn-error.log*
+.vite/
+
+# ---------- IDEs / SO ----------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---------- SQLite ----------
+# O arquivo database/clientes.db É versionado de propósito (requisito do desafio).
+# Ignoramos apenas os arquivos temporários gerados pelo SQLite em tempo de execução.
+*.db-journal
+*.db-wal
+*.db-shm
