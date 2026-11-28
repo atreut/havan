@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- Garante que "dotnet run" use a pasta do projeto como diretório de trabalho (content root),
+         de onde o caminho relativo do banco (../../../database/clientes.db) é resolvido. -->
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Havan.Clientes.Application\Havan.Clientes.Application.csproj" />
+    <ProjectReference Include="..\Havan.Clientes.Infrastructure\Havan.Clientes.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>

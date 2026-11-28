@@ -1,0 +1,40 @@
+# Requisições de exemplo (VS Code REST Client, Rider ou Visual Studio).
+@api = http://localhost:5080
+
+### CEP válido
+GET {{api}}/api/cep/89160-000
+
+### CEP em formato inválido (400)
+GET {{api}}/api/cep/123
+
+### CEP inexistente (404)
+GET {{api}}/api/cep/99999999
+
+### Listar clientes
+GET {{api}}/api/clientes
+
+### Cadastrar cliente
+POST {{api}}/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "Maria da Silva",
+  "telefone": "(47) 99999-1234",
+  "cep": "89160-000",
+  "logradouro": "Rua XV de Novembro",
+  "numero": "100",
+  "complemento": "Sala 2",
+  "bairro": "Centro",
+  "cidade": "Rio do Sul",
+  "uf": "SC"
+}
+
+### Cadastro inválido (400 com erros por campo)
+POST {{api}}/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "",
+  "telefone": "123",
+  "cep": "abc"
+}
