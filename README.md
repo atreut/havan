@@ -144,6 +144,46 @@ Telefone e CEP são gravados **só com dígitos**; a formatação é feita na ex
 
 ---
 
+## Teste escrito resolvido (DOCX e PDF)
+
+A pasta `teste-havan/` contém o script que gera as respostas do teste escrito (partes 1 a 7) em **Word (.docx)**
+e **PDF**, com o cabeçalho da HAVAN Labs em todas as páginas.
+
+### Pré-requisitos
+
+| Ferramenta | Para quê | Instalação (Ubuntu) |
+|---|---|---|
+| Python 3.10 ou superior | executar o script | já vem no Ubuntu — `python3 --version` |
+| python-docx | gerar o .docx | `sudo apt install python3-docx` |
+| LibreOffice Writer | converter o .docx em .pdf | `sudo apt install libreoffice-writer` |
+
+> No Ubuntu 23.04 ou superior, o `pip install` global é bloqueado (PEP 668). Por isso o python-docx é
+> instalado pelo `apt`. Alternativa com ambiente virtual:
+> `python3 -m venv .venv && source .venv/bin/activate && pip install python-docx`.
+
+### Como gerar
+
+```bash
+cd teste-havan
+python3 gerador-teste.py
+```
+
+São gerados, na própria pasta `teste-havan/`:
+
+- `Teste_Escrito_Dev_FullStack_NET_React_Resolvido.docx`
+- `Teste_Escrito_Dev_FullStack_NET_React_Resolvido.pdf`
+
+Se o LibreOffice não estiver instalado, o script gera apenas o .docx e avisa no terminal. Feche o LibreOffice
+antes de rodar o script: com uma janela dele aberta, a conversão para PDF pode falhar sem gerar o arquivo.
+
+| Arquivo | Função |
+|---|---|
+| `gerador-teste.py` | monta o documento com as respostas e salva em .docx e .pdf |
+| `cabecalho_havan.py` | adiciona o cabeçalho (logo, área de negócios e título do teste) em todas as páginas |
+| `havan-labs-logo.png` | logo usado no cabeçalho |
+
+---
+
 ## Estrutura do repositório
 
 ```
@@ -166,6 +206,7 @@ Telefone e CEP são gravados **só com dígitos**; a formatação é feita na ex
 │       ├── api/                             # chamadas HTTP à Web API e tratamento de erros
 │       ├── components/                      # formulário, listagem e campo de texto
 │       └── utils/                           # máscaras e validação
+├── teste-havan/                             # gerador do teste escrito resolvido (DOCX e PDF)
 └── global.json                              # SDK .NET mínimo (10.0.100)
 ```
 
