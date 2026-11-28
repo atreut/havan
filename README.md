@@ -215,6 +215,44 @@ antes de rodar o script: com uma janela dele aberta, a conversão para PDF pode 
 
 ---
 
+## Tecnologias utilizadas
+
+### Back-end
+
+| Tecnologia | Versão | Uso |
+|---|---|---|
+| .NET / C# | .NET 10 (LTS) | plataforma e linguagem da API |
+| ASP.NET Core Web API | 10 | endpoints REST com controllers, ProblemDetails, CORS e `IExceptionHandler` |
+| Entity Framework Core + `Microsoft.EntityFrameworkCore.Sqlite` | 10.0 | acesso ao banco SQLite com mapeamento Fluent API |
+| SQLite (`SQLitePCLRaw.lib.e_sqlite3`) | 2.1.12 | banco de dados embarcado em arquivo; versão referenciada diretamente para corrigir vulnerabilidade da versão transitiva |
+| `IHttpClientFactory` (typed client) | nativo do .NET | chamadas HTTP ao ViaCEP com timeout configurável |
+| `Microsoft.AspNetCore.OpenApi` + `Microsoft.OpenApi` | 10.0 / 2.7.5 | documento OpenAPI em `/openapi/v1.json` (ambiente de desenvolvimento) |
+| Injeção de dependência e Options | nativos do ASP.NET Core | registro por camada (`AddApplication`, `AddInfrastructure`) e configuração tipada |
+| xUnit | 2.9 | testes de unidade e de integração |
+| `Microsoft.AspNetCore.Mvc.Testing` | 10.0 | testes de integração da API com `WebApplicationFactory` |
+
+### Front-end
+
+| Tecnologia | Versão | Uso |
+|---|---|---|
+| React | 19 | SPA (componentes funcionais e hooks) |
+| TypeScript | 5.9 | tipagem estática |
+| Vite | 7 | servidor de desenvolvimento e build |
+| Vitest | 3 | testes de máscaras, validação e cliente HTTP |
+| `fetch` + `AbortController` | nativos do navegador | chamadas à Web API e cancelamento de buscas de CEP antigas |
+| CSS puro | — | layout responsivo, sem bibliotecas de UI |
+
+### Serviços e ferramentas
+
+| Tecnologia | Uso |
+|---|---|
+| [ViaCEP](https://viacep.com.br) | consulta de endereço por CEP, feita somente pela API |
+| Git + GitHub | versionamento, com commits por camada no padrão *Conventional Commits* |
+| Python 3 + `python-docx` | geração do teste escrito resolvido em .docx (pasta `teste-havan/`) |
+| LibreOffice (modo *headless*) | conversão do .docx do teste escrito para .pdf |
+
+---
+
 ## Decisões de projeto
 
 **Arquitetura em camadas (Domain → Application → Infrastructure → Api).** Dependências apontam para dentro:
@@ -274,3 +312,22 @@ cliente HTTP.
 - Políticas de resiliência (retry com backoff, circuit breaker) via `Microsoft.Extensions.Http.Resilience`.
 - Paginação e busca na listagem; edição e exclusão de clientes.
 - Testes de componentes React (Testing Library) e testes ponta a ponta (Playwright).
+
+---
+
+## Uso de inteligência artificial
+
+Este projeto foi desenvolvido com o apoio do **Claude Code**, assistente de programação com IA da
+[Anthropic](https://www.anthropic.com).
+
+- **Com a IA:** foram produzidos a estrutura em camadas da solução, o código da API e do front-end, os testes
+  automatizados, o banco SQLite inicial, este README e o gerador do teste escrito com o cabeçalho da HAVAN Labs.
+- **Pelo autor:** foram feitos a definição dos requisitos a partir do enunciado, a execução e a validação local
+  (build, testes automatizados e uso da aplicação no navegador), os ajustes de ambiente e de dependências, como a
+  instalação do .NET 10 e a atualização de pacotes com vulnerabilidades conhecidas, a personalização visual e a
+  publicação no GitHub.
+- Os commits feitos com a ajuda da IA trazem a linha `Co-Authored-By: Claude` na mensagem, o que deixa o
+  histórico do Git transparente sobre essa participação.
+
+Todo o código foi executado e testado localmente antes da entrega, e o autor é responsável pelas decisões e
+pelo conteúdo final do repositório.

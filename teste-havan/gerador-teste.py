@@ -212,6 +212,8 @@ def add_mc_options(options, correct_index):
             r_opt.font.size = Pt(10.5)
             r_opt.font.color.rgb = COR_TEXTO
 
+COR_CORRECAO = RGBColor(0x0B, 0x6E, 0x4F)
+
 def add_answer_box(paragraphs_data):
     tbl = doc.add_table(rows=1, cols=1)
     tbl.autofit = False
@@ -233,18 +235,38 @@ def add_answer_box(paragraphs_data):
     for idx, item in enumerate(paragraphs_data):
         p = cell.paragraphs[0] if idx == 0 else cell.add_paragraph()
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(3 if idx < len(paragraphs_data) - 1 else 0)
         p.paragraph_format.line_spacing = 1.15
-        if isinstance(item, tuple):
+
+        if isinstance(item, tuple) and len(item) == 3 and item[2] == "correcao":
+            bold_part, regular_part, _ = item
+            p.paragraph_format.left_indent = Cm(0.4)
+            p.paragraph_format.space_after = Pt(6 if idx < len(paragraphs_data) - 1 else 0)
+            pPr = p._p.get_or_add_pPr()
+            shd = parse_xml(f'<w:shd {nsdecls("w")} w:fill="EEF6F2"/>')
+            pPr.append(shd)
+
+            rb = p.add_run(bold_part)
+            rb.font.bold = True
+            rb.font.size = Pt(10)
+            rb.font.color.rgb = COR_CORRECAO
+
+            rr = p.add_run(regular_part)
+            rr.font.size = Pt(10)
+            rr.font.color.rgb = COR_TEXTO
+
+        elif isinstance(item, tuple):
             bold_part, regular_part = item
+            p.paragraph_format.space_after = Pt(2 if idx < len(paragraphs_data) - 1 else 0)
             rb = p.add_run(bold_part)
             rb.font.bold = True
             rb.font.size = Pt(10.5)
             rb.font.color.rgb = COR_RESPOSTA
+
             rr = p.add_run(regular_part)
             rr.font.size = Pt(10.5)
             rr.font.color.rgb = COR_TEXTO
         else:
+            p.paragraph_format.space_after = Pt(3 if idx < len(paragraphs_data) - 1 else 0)
             rr = p.add_run(item)
             rr.font.size = Pt(10.5)
             rr.font.color.rgb = COR_TEXTO
@@ -433,11 +455,16 @@ add_code_block(
     '    return pedidos;\n'
     '}'
 )
+
 add_answer_box([
-    ("Segurança: ", "SQL Injection por concatenar o parâmetro cliente direto na query. Correção: usar FromSqlInterpolated, query parametrizada ou LINQ do EF Core, além de validar a entrada."),
-    ("Desempenho: ", "Problema N+1 dentro do foreach, SELECT * trazendo colunas desnecessárias e chamadas síncronas bloqueando thread. Correção: usar Include(p => p.Itens) ou projeção em DTO, AsNoTracking() e ToListAsync()."),
-    ("Design: ", "O controller acessa o DbContext diretamente e expõe a entidade de domínio na resposta. Correção: mover a consulta para uma camada de serviço/repositório e retornar ActionResult<IEnumerable<PedidoDto>>."),
-    ("Manutenção: ", "Falta paginação (pode retornar registros demais) e suporte a CancellationToken. Correção: adicionar paginação (page/pageSize) e propagar o CancellationToken até o EF Core.")
+    ("Segurança: ", "SQL Injection por concatenar o parâmetro cliente direto na query."),
+    ("Correção: ", "usar FromSqlInterpolated, query parametrizada ou LINQ do EF Core, além de validar a entrada.", "correcao"),
+    ("Desempenho: ", "Problema N+1 dentro do foreach, SELECT * trazendo colunas desnecessárias e chamadas síncronas bloqueando thread."),
+    ("Correção: ", "usar Include(p => p.Itens) ou projeção em DTO, AsNoTracking() e ToListAsync().", "correcao"),
+    ("Design: ", "O controller acessa o DbContext diretamente e expõe a entidade de domínio na resposta."),
+    ("Correção: ", "mover a consulta para uma camada de serviço/repositório e retornar ActionResult<IEnumerable<PedidoDto>>.", "correcao"),
+    ("Manutenção: ", "Falta paginação (pode retornar registros demais) e suporte a CancellationToken."),
+    ("Correção: ", "adicionar paginação (page/pageSize) e propagar o CancellationToken até o EF Core.", "correcao")
 ])
 
 add_question(19, "Revise o componente React abaixo e liste todos os problemas que encontrar, indicando como corrigir cada um. (10 pontos)")
@@ -458,10 +485,14 @@ add_code_block(
     '  );\n'
     '}'
 )
+
 add_answer_box([
-    ("Loop infinito no useEffect: ", "Falta o array de dependências [userId], fazendo o fetch rodar a cada renderização. Correção: passar [userId] e usar AbortController no cleanup para evitar race condition."),
-    ("Mutação direta de estado e onClick executado no render: ", "onClick={dados.splice(i, 1)} executa imediatamente ao renderizar e muta o array original. Correção: passar uma arrow function e atualizar de forma imutável: onClick={() => setDados(prev => prev.filter(item => item.id !== d.id))}."),
-    ("Key instável, URL e tratamento de erro: ", "Usar o índice i como key quebra a reconciliação ao remover itens; userId não está encodado e não há tratamento de erro/loading. Correção: usar key={d.id}, encodeURIComponent(userId), checar response.ok e exibir estados de carregamento/erro.")
+    ("Loop infinito no useEffect: ", "Falta o array de dependências [userId], fazendo o fetch rodar a cada renderização."),
+    ("Correção: ", "passar [userId] e usar AbortController no cleanup para evitar race condition.", "correcao"),
+    ("Mutação direta de estado e onClick executado no render: ", "onClick={dados.splice(i, 1)} executa imediatamente ao renderizar e muta o array original."),
+    ("Correção: ", "passar uma arrow function e atualizar de forma imutável: onClick={() => setDados(prev => prev.filter(item => item.id !== d.id))}.", "correcao"),
+    ("Key instável, URL e tratamento de erro: ", "Usar o índice i como key quebra a reconciliação ao remover itens; userId não está encodado e não há tratamento de erro/loading."),
+    ("Correção: ", "usar key={d.id}, encodeURIComponent(userId), checar response.ok e exibir estados de carregamento/erro.", "correcao")
 ])
 
 add_section_heading("Parte 7 - Arquitetura e prática - 20 pontos")
