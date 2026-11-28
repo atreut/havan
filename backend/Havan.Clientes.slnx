@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Havan.Clientes.Domain/Havan.Clientes.Domain.csproj" />
+    <Project Path="src/Havan.Clientes.Application/Havan.Clientes.Application.csproj" />
+    <Project Path="src/Havan.Clientes.Infrastructure/Havan.Clientes.Infrastructure.csproj" />
+    <Project Path="src/Havan.Clientes.Api/Havan.Clientes.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Havan.Clientes.Tests/Havan.Clientes.Tests.csproj" />
+  </Folder>
+</Solution>
