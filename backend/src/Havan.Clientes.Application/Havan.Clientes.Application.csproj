@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Camada de aplicação: casos de uso, DTOs, validação e contratos (interfaces) da infraestrutura. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\Havan.Clientes.Domain\Havan.Clientes.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>
